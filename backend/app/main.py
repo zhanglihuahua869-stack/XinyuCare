@@ -11,7 +11,7 @@ from app.core.database import AsyncSessionLocal, Base, engine
 from app.core.response import ApiException, api_exception_handler, validation_exception_handler
 from app.core.security import hash_password
 from app.models import PatientProfile, User
-from app.routers import assessments, auth, system, wearables
+from app.routers import assessments, auth, healing, knowledge, system, wearables
 from app.services.wearable_simulator import ensure_mock_session_history
 
 logger = logging.getLogger(__name__)
@@ -76,6 +76,8 @@ def create_app() -> FastAPI:
     app.include_router(auth.router, prefix=settings.API_PREFIX)
     app.include_router(wearables.router, prefix=settings.API_PREFIX)
     app.include_router(assessments.router, prefix=settings.API_PREFIX)
+    app.include_router(healing.router, prefix=settings.API_PREFIX)
+    app.include_router(knowledge.router, prefix=settings.API_PREFIX)
     return app
 
 

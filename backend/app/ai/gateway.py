@@ -138,3 +138,17 @@ class AIGateway:
         except OpenAIError as exc:
             logger.warning("AI asr 槽位调用失败（model=%s）: %s", slot.model, type(exc).__name__)
             raise
+
+    async def embed_texts(self, texts: list[str]) -> tuple[list[list[float]], str]:
+        """调用 embedding 槽位生成文本向量列表，返回向量组及所用模型名。"""
+        slot = self.get_slot("embedding")
+        client = self._build_client(slot)
+        try:
+            resp = await client.embeddings.create(model=slot.model, input=texts)
+            vectors = [item.embedding for item in resp.data]
+            return vectors, slot.model
+        except OpenAIError as exc:
+            logger.warning(
+                "AI embedding 槽位调用失败（model=%s）: %s", slot.model, type(exc).__name__
+            )
+            raise

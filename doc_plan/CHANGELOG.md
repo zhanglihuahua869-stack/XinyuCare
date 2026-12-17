@@ -1,5 +1,16 @@
 # 版本变更日志 (CHANGELOG)
 
+## v0.3.0 (2026-12-17)
+
+> 关联方案：[04_阶段三_数字疗愈中心与RAG知识库方案](./2026-12-17/04_%E9%98%B6%E6%AE%B5%E4%B8%89_%E6%95%B0%E5%AD%97%E7%96%97%E6%84%88%E4%B8%AD%E5%BF%83%E4%B8%8ERAG%E7%9F%A5%E8%AF%86%E5%BA%93%E6%96%B9%E6%A1%88.md)
+
+### feat: 新增数字疗愈中心与 pgvector 心理知识库 RAG 问答
+
+- **数据库与迁移**：新增模型 [healing.py](../backend/app/models/healing.py)、[knowledge.py](../backend/app/models/knowledge.py) 及迁移脚本 `0003_phase3_healing_rag.py`（建表 `healing_contents`、`healing_logs`、`mood_diaries`、`community_posts`、`community_comments`、`knowledge_documents`、`knowledge_chunks`，并在 PostgreSQL 创建 `pgvector` HNSW 向量索引）。
+- **AI 网关与 RAG 服务**：在 [gateway.py](../backend/app/ai/gateway.py) 扩展 `embed_texts` 槽位；在 [rag_service.py](../backend/app/services/rag_service.py) 实现段落切分、确定性向量降级、PostgreSQL `pgvector` 原生余弦检索、默认心理科普种子库及知识问答接口。
+- **数字疗愈与树洞安全 (`backend/app/services/healing_service.py`)**：实现体征/评估联动推荐疗愈课程、打卡记录、个人情绪日记 CRUD 隔离，以及树洞匿名动态的危机关键词识别与 24 小时援助热线关怀提示。
+- **前端疗愈中心 (`frontend/src/views/HealingCenterView.vue`)**：新增 [BreathingGuideWidget.vue](../frontend/src/components/healing/BreathingGuideWidget.vue)、[MeditationPlayer.vue](../frontend/src/components/healing/MeditationPlayer.vue)、[MoodDiaryPanel.vue](../frontend/src/components/healing/MoodDiaryPanel.vue)、[TreeHoleFeed.vue](../frontend/src/components/healing/TreeHoleFeed.vue)（集成 `DOMPurify` 安全过滤与 `Popconfirm`）及 [KnowledgeRagChat.vue](../frontend/src/components/healing/KnowledgeRagChat.vue)。
+
 ## v0.2.0 (2026-12-17)
 
 > 关联方案：[03_阶段二_多模态心理检测与评估中心方案](./2026-12-17/03_%E9%98%B6%E6%AE%B5%E4%BA%8C_%E5%A4%9A%E6%A8%A1%E6%80%81%E5%BF%83%E7%90%86%E6%A3%80%E6%B5%8B%E4%B8%8E%E8%AF%84%E4%BC%B0%E4%B8%AD%E5%BF%83%E6%96%B9%E6%A1%88.md)

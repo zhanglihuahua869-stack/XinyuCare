@@ -20,6 +20,11 @@ const router = createRouter({
       name: "assessment",
       component: () => import("@/views/AssessmentCenterView.vue"),
     },
+    {
+      path: "/healing",
+      name: "healing",
+      component: () => import("@/views/HealingCenterView.vue"),
+    },
   ],
 });
 

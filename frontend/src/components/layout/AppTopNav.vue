@@ -13,6 +13,7 @@ const authStore = useAuthStore();
 const navItems = [
   { name: "smartband", label: "手环模拟看板" },
   { name: "assessment", label: "多模态心理评估" },
+  { name: "healing", label: "数字疗愈与知识库" },
 ];
 
 const handleLogout = async (): Promise<void> => {
